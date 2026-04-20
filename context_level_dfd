@@ -1,0 +1,18 @@
+digraph Context_DFD {
+	fontsize=12 rankdir=LR
+	node [fillcolor="#EFEFEF" shape=box style="rounded,filled"]
+	User [label="User
+(Developer / End-user)"]
+	Dev [label="Developer
+(maintainer)"]
+	Repo [label="Code Storage Server
+(Repository)"]
+	node [fillcolor="#FFFFFF" shape=component style=filled]
+	System [label="C++ Code Obfuscation System"]
+	node [shape=plaintext]
+	User -> System [label="Submit Source Code / Upload"]
+	Dev -> System [label="Configure / Update Rules"]
+	Repo -> System [label="Fetch Source (optional)"]
+	System -> User [label="Obfuscated Code / Download"]
+	System -> Repo [label="Save Obfuscated Version (optional)"]
+}

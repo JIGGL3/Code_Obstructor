@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymorphic C++ Obfuscation Study Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Polymorphic Code Generator (C++ • Research/Education)</h1>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <div class="left-controls">
+                <label for="seed">Random seed</label>
+                <input id="seed" type="number" placeholder="optional" />
+                <button id="randomize-seed" title="Generate random seed">🎲</button>
+            </div>
+            <div class="right-controls">
+                <label class="checkbox"><input id="rename-identifiers" type="checkbox" checked> Rename identifiers</label>
+                <label class="checkbox"><input id="insert-junk" type="checkbox" checked> Insert junk code</label>
+                <label class="checkbox"><input id="opaque-predicates" type="checkbox" checked> Opaque predicates</label>
+                <label class="checkbox"><input id="obfuscate-strings" type="checkbox" checked> Obfuscate strings</label>
+                <label class="checkbox"><input id="mask-numbers" type="checkbox" checked> Mask numbers</label>
+            </div>
+        </section>
+
+        <section class="editors">
+            <div class="editor">
+                <div class="editor-header">
+                    <span>Input C++ Code</span>
+                    <div class="editor-actions">
+                        <input id="file-input" type="file" accept=".cpp,.cc,.cxx,.hpp,.h,.txt" />
+                        <button id="load-example">Load example</button>
+                        <button id="clear-input">Clear</button>
+                    </div>
+                </div>
+                <textarea id="input" placeholder="Paste or type your C++ code here..."></textarea>
+            </div>
+            <div class="editor">
+                <div class="editor-header">
+                    <span>Output (Polymorphic Variant)</span>
+                    <div class="editor-actions">
+                        <input id="outfile" type="text" value="obfuscated.cpp" title="Output filename" />
+                        <button id="copy-output">Copy</button>
+                        <button id="download-output">Download</button>
+                    </div>
+                </div>
+                <textarea id="output" readonly placeholder="Obfuscated output will appear here..."></textarea>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="obfuscate" class="primary">Obfuscate</button>
+        </section>
+
+        <section class="notes">
+            <details>
+                <summary>About this tool</summary>
+                <p>
+                    This tool performs lightweight, heuristic source-to-source transformations to simulate polymorphic variants:
+                    identifier renaming, insertion of junk/dead code, and wrapping statements with opaque predicates that evaluate
+                    to a constant. It is not a full C++ parser and may fail on complex codebases. Use on small, self-contained
+                    snippets for best results.
+                </p>
+            </details>
+           
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© 2025 Research/Education Use Only</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+<!--
+Example minimal C++ to try:
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int add(int a, int b) {
+    int s = a + b;
+    return s;
+}
+
+int main() {
+    int x = 5, y = 7;
+    cout << add(x, y) << "\n";
+    return 0;
+}
+-->
+</html>
+
+
